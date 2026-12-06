@@ -593,7 +593,7 @@ function quantize(cv,colors,cache){
    out[y*w+x]=pick;
    const c=colors[pick],er=r-c[0],eg=g-c[1],eb=b-c[2];
    // Reduce error-diffusion strength to soften the speckled GIF texture.
-   const dither=.35;
+   const dither=.72;
    if(x+1<w){currR[slot+1]+=er*7/16*dither;currG[slot+1]+=eg*7/16*dither;currB[slot+1]+=eb*7/16*dither}
    if(y+1<h){
     if(x>0){nextR[slot-1]+=er*3/16*dither;nextG[slot-1]+=eg*3/16*dither;nextB[slot-1]+=eb*3/16*dither}
@@ -626,7 +626,7 @@ function drawRotatingFrame(cv,theta,opts={}){
 
 }
 function setProgress(v,message){$('overlay').classList.add('show');$('progressBar').style.width=v+'%';$('progressPct').textContent=Math.round(v)+'%';if(message)$('progressText').textContent=message}
-$('saveGif').addEventListener('click',async()=>{if(gifBusy)return;gifBusy=true;$('saveGif').disabled=true;try{await document.fonts?.ready;render();const fw=480,fh=685,count=40,cv=document.createElement('canvas');cv.width=fw;cv.height=fh;setProgress(2,'고해상도 GIF 색감을 준비하고 있어요.');await delay(50);
+$('saveGif').addEventListener('click',async()=>{if(gifBusy)return;gifBusy=true;$('saveGif').disabled=true;try{await document.fonts?.ready;render();const fw=720,fh=1020,count=40,cv=document.createElement('canvas');cv.width=fw;cv.height=fh;setProgress(2,'고해상도 GIF 색감을 준비하고 있어요.');await delay(50);
  const frontSample=document.createElement('canvas'),backSample=document.createElement('canvas');frontSample.width=backSample.width=fw;frontSample.height=backSample.height=fh;drawRotatingFrame(cv,0);srgbContext(frontSample).drawImage(cv,0,0);drawRotatingFrame(cv,Math.PI);srgbContext(backSample).drawImage(cv,0,0);setProgress(8,'정면 이미지의 실제 색감을 기준으로 팔레트를 만들고 있어요.');await delay(25);const reservedCardColors=[[255,254,250],[247,242,235],[40,36,34],[55,46,43],[109,92,86],[127,111,104],[123,107,101],...[0,1,2].map(i=>parseInt(settings.color.replace('#','').slice(i*2,i*2+2),16)) .reduce((a,v,i)=>{if(i%3===0)a.push([]);a[a.length-1].push(v);return a},[])];const frontPalette=buildPalette([frontSample],reservedCardColors),backPalette=buildPalette([backSample],reservedCardColors),frontCache=new Int16Array(32768).fill(-1),backCache=new Int16Array(32768).fill(-1);
  const gif=new GIFBytes();gif.str('GIF89a');gif.u16(fw);gif.u16(fh);gif.u8(119);gif.u8(0);gif.u8(0);gif.u8(33);gif.u8(255);gif.u8(11);gif.str('NETSCAPE2.0');gif.u8(3);gif.u8(1);gif.u16(0);gif.u8(0);
  for(let i=0;i<count;i++){const theta=i/count*Math.PI*2;drawRotatingFrame(cv,theta);const isFront=Math.cos(theta)>=0,pal=isFront?frontPalette:backPalette,cache=isFront?frontCache:backCache,ind=quantize(cv,pal.colors,cache);putImage(gif,ind,fw,fh,7,pal.palette);setProgress(10+88*(i+1)/count,'고화질 카드 GIF를 만드는 중... '+(i+1)+'/'+count);if(i%2===0)await delay(10)}gif.u8(59);downloadBlob(gif.blob(),'dear-deck-spinning-card.gif');setProgress(100,'완성! 저장이 시작됐어요.');notify('돌아가는 카드 GIF를 만들었어요 ✦');await delay(500)
