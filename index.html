@@ -48,7 +48,7 @@
     .color-picker-apply{border:1px solid #533a36;background:#533a36;color:#fff}
 
     .swatch-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.swatch-row .swatch{display:flex;align-items:center;justify-content:center;width:29px;height:29px;min-width:29px;min-height:29px;flex:0 0 29px;margin:0;padding:0;box-sizing:border-box;vertical-align:middle}.photo-help{font-size:10px;line-height:1.55;color:#a89d95;margin:-2px 0 9px}.swatch{width:29px;height:29px;border:2px solid white;outline:1px solid transparent;border-radius:100%;box-shadow:0 1px 4px #0002}.swatch.active{outline-color:#594743}.swatch.custom{background:conic-gradient(from 25deg,#b73741 0 16.6%,#d98a52 16.6% 33.2%,#d8bd72 33.2% 49.8%,#647558 49.8% 66.4%,#365c8c 66.4% 83%,#9b759b 83% 100%);position:relative;overflow:hidden;border:2px solid #fff;outline:1px solid #d9cfc5;border-radius:50%;cursor:pointer}.swatch.custom:after{content:"＋";display:flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#fff;color:#69554d;font-size:12px;font-weight:700;line-height:1;box-shadow:0 1px 3px #0002;pointer-events:none}.swatch.custom input{opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer}
-    .suit-list{display:flex;gap:8px}.suit{width:46px;height:42px;border-radius:9px;border:1px solid #e8e0d8;background:white;color:#75645d;font-size:24px;line-height:1}.suit.active{background:#fff5f4;border-color:#b77b78;color:#9c383e}
+    .suit-list{display:flex;gap:8px;align-items:center}.suit{width:46px;height:42px;min-width:46px;flex:0 0 46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;border-radius:9px;border:1px solid #e8e0d8;background:white;color:#75645d;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1;text-align:center;vertical-align:middle;-webkit-appearance:none;appearance:none;touch-action:manipulation}.suit.active{background:#fff5f4;border-color:#b77b78;color:#9c383e}
     .select-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pill-select{height:42px;min-height:42px;width:100%;border:1px solid #e7dfd7;background:#fff;border-radius:9px;padding:0 30px 0 12px;font-size:12px;line-height:1.4;color:#685c56;box-sizing:border-box;appearance:auto;-webkit-appearance:menulist}
     .range-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#857b74;margin-bottom:6px}.range-head output{font-variant-numeric:tabular-nums;color:#a38a81}.slider{width:100%;accent-color:#9e575a;height:15px;margin:1px 0 4px}
     .toggle-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:12px}.toggle-line small{display:block;color:#a89f99;font-size:10px;margin-top:3px}.switch{position:relative;display:inline-flex;flex-shrink:0}.switch input{position:absolute;opacity:0}.switch i{width:38px;height:23px;background:#ded5cd;border-radius:30px;display:block;transition:.2s}.switch i:after{content:'';width:17px;height:17px;display:block;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;box-shadow:0 1px 3px #0002;transition:.2s}.switch input:checked+i{background:#9b575b}.switch input:checked+i:after{transform:translateX(15px)}
@@ -559,38 +559,23 @@ function buildPalette(sampleCanvases,reservedColors=[]){
 }
 function quantize(cv,colors,cache){
  const {data}=srgbContext(cv,{willReadFrequently:true}).getImageData(0,0,cv.width,cv.height);
- const w=cv.width,h=cv.height,out=new Uint8Array(w*h);
- // Floyd-Steinberg error diffusion reduces harsh color banding and preserves
- // smoother transitions in photos when constrained to GIF's 256 colors.
- let currR=new Float32Array(w+2),currG=new Float32Array(w+2),currB=new Float32Array(w+2);
- let nextR=new Float32Array(w+2),nextG=new Float32Array(w+2),nextB=new Float32Array(w+2);
- const clamp=v=>Math.max(0,Math.min(255,v));
- for(let y=0;y<h;y++){
-  for(let x=0;x<w;x++){
-   const p=(y*w+x)*4,slot=x+1;
-   const r=clamp(data[p]+currR[slot]),g=clamp(data[p+1]+currG[slot]),b=clamp(data[p+2]+currB[slot]);
-   const key=((Math.round(r)>>3)<<10)|((Math.round(g)>>3)<<5)|(Math.round(b)>>3);
-   let pick=cache[key];
-   if(pick<0){
-    let best=Infinity;pick=0;
-    for(let k=0;k<colors.length;k++){
-     const c=colors[k],dr=r-c[0],dg=g-c[1],db=b-c[2],rm=(r+c[0])*.5;
-     const d=(2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db;
-     if(d<best){best=d;pick=k}
-    }
-    cache[key]=pick;
+ const out=new Uint8Array(cv.width*cv.height);
+ // Direct palette mapping: no error diffusion, so flat areas remain clean
+ // instead of receiving the dotted texture often visible in mobile GIF viewers.
+ for(let j=0,i=0;i<data.length;i+=4,j++){
+  const r=data[i],g=data[i+1],b=data[i+2];
+  const key=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
+  let pick=cache[key];
+  if(pick<0){
+   let best=Infinity;pick=0;
+   for(let k=0;k<colors.length;k++){
+    const c=colors[k],dr=r-c[0],dg=g-c[1],db=b-c[2],rm=(r+c[0])*.5;
+    const d=(2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db;
+    if(d<best){best=d;pick=k}
    }
-   out[y*w+x]=pick;
-   const c=colors[pick],er=r-c[0],eg=g-c[1],eb=b-c[2];
-   if(x+1<w){currR[slot+1]+=er*7/16;currG[slot+1]+=eg*7/16;currB[slot+1]+=eb*7/16}
-   if(y+1<h){
-    if(x>0){nextR[slot-1]+=er*3/16;nextG[slot-1]+=eg*3/16;nextB[slot-1]+=eb*3/16}
-    nextR[slot]+=er*5/16;nextG[slot]+=eg*5/16;nextB[slot]+=eb*5/16;
-    if(x+1<w){nextR[slot+1]+=er/16;nextG[slot+1]+=eg/16;nextB[slot+1]+=eb/16}
-   }
+   cache[key]=pick;
   }
-  currR=nextR;currG=nextG;currB=nextB;
-  nextR=new Float32Array(w+2);nextG=new Float32Array(w+2);nextB=new Float32Array(w+2);
+  out[j]=pick;
  }
  return out;
 }
