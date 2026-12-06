@@ -17,7 +17,7 @@
     .tabs{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.tab{height:39px;border:1px solid #e8dfd6;background:#faf7f3;border-radius:10px;color:#9a9089;font-size:12px;font-weight:600}.tab.active{background:#533a36;color:#fff;border-color:#533a36}
     .layout-list{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.layout-option{background:white;border:1px solid #e9e1d9;border-radius:11px;padding:12px 5px 10px;display:flex;align-items:center;flex-direction:column;gap:9px;color:#8a817b;font-size:10px}.layout-option.active{border-color:#9d4e52;background:#fff8f5;color:#8b4248;box-shadow:inset 0 0 0 1px #9d4e52}
     .tiny-card{height:50px;width:34px;background:white;border:1px solid #d9d2cb;border-radius:3px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 2px 3px #58443a12}.tiny-card:before{content:'♥';position:absolute;left:4px;top:2px;color:#ad4e50;font-size:9px}.tiny-card b{font-family:Georgia,serif;font-size:16px;color:#a34244;font-style:italic}.tiny-card.photo b{height:25px;width:19px;border-radius:10px;background:#d3b8a2}.tiny-card.minimal{display:flex;align-items:center;justify-content:center;box-sizing:border-box;overflow:hidden}.tiny-card.minimal b.sticker-symbol{width:17px;height:19px;display:flex;align-items:center;justify-content:center;box-sizing:border-box;margin:0;padding:0;background:#fffefa;border:1.5px solid #a34244;border-radius:3px;color:#a34244;font-family:Arial,sans-serif;font-style:normal;font-size:14px;font-weight:400;line-height:19px;transform:none;box-shadow:1px 2px 0 rgba(80,55,48,.12);position:relative;flex:0 0 17px}
-    .front-text-colors{display:flex;gap:10px;align-items:center}.front-text-color{width:29px;height:29px;min-width:29px;min-height:29px;flex:0 0 29px;padding:0;margin:0;border:2px solid #fff;outline:1px solid transparent;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:0 1px 4px #0002;cursor:pointer;-webkit-appearance:none;appearance:none}.front-text-color.active{outline-color:#594743}.color-dot{display:block;width:25px;height:25px;border-radius:50%;box-sizing:border-box}.color-dot.dark{background:#282422;border:1px solid #282422}.color-dot.light{background:#fff;border:1px solid #cfc8c1}.field{margin-top:15px}.field label{display:block;font-size:11px;font-weight:600;color:#746963;margin-bottom:7px}.field input[type=text],.field textarea,.field select{display:block;width:100%;border:1px solid #e8e1db;background:#fff;border-radius:8px;padding:12px 12px;color:#55463f;outline:none;font-size:12px;transition:border-color .2s}.field input:focus,.field textarea:focus,.field select:focus{border-color:#ae8883}.field textarea{resize:vertical;min-height:70px;line-height:1.55}.field input::placeholder,.field textarea::placeholder{color:#beb6af}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field-grid .field{margin-top:12px}
+    .field{margin-top:15px}.field label{display:block;font-size:11px;font-weight:600;color:#746963;margin-bottom:7px}.field input[type=text],.field textarea,.field select{display:block;width:100%;border:1px solid #e8e1db;background:#fff;border-radius:8px;padding:12px 12px;color:#55463f;outline:none;font-size:12px;transition:border-color .2s}.field input:focus,.field textarea:focus,.field select:focus{border-color:#ae8883}.field textarea{resize:vertical;min-height:70px;line-height:1.55}.field input::placeholder,.field textarea::placeholder{color:#beb6af}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field-grid .field{margin-top:12px}
     .upload-box{border:1px dashed #cfbeb3;border-radius:11px;background:#fbf8f4;padding:20px 12px;text-align:center;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:9px}.upload-box strong{font-size:12px}.upload-box span{font-size:10px;color:#a8a09a}.upload-ico{font-size:19px;color:#9c7569}.upload-box input{display:none}.cutout-photo-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.cutout-photo-item{display:flex;align-items:center;gap:6px;border:1px solid #e8e0d8;border-radius:8px;padding:5px 7px;font-size:10px;color:#76665f;background:#fff}.cutout-photo-item button{border:0;background:#f5eeea;color:#98676a;border-radius:50%;width:18px;height:18px;line-height:16px;padding:0;font-size:13px}.upload-remove{border:0;background:none;color:#a05f63;text-decoration:underline;font-size:11px;margin-top:7px;padding:4px 0}
     
     .color-picker-overlay{position:fixed;z-index:125;inset:0;background:rgba(48,38,34,.48);display:none;align-items:center;justify-content:center;padding:18px;backdrop-filter:blur(3px)}
@@ -48,7 +48,8 @@
     .color-picker-apply{border:1px solid #533a36;background:#533a36;color:#fff}
 
     .swatch-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.swatch-row .swatch{display:flex;align-items:center;justify-content:center;width:29px;height:29px;min-width:29px;min-height:29px;flex:0 0 29px;margin:0;padding:0;box-sizing:border-box;vertical-align:middle}.photo-help{font-size:10px;line-height:1.55;color:#a89d95;margin:-2px 0 9px}.swatch{width:29px;height:29px;border:2px solid white;outline:1px solid transparent;border-radius:100%;box-shadow:0 1px 4px #0002}.swatch.active{outline-color:#594743}.swatch.custom{background:conic-gradient(from 25deg,#b73741 0 16.6%,#d98a52 16.6% 33.2%,#d8bd72 33.2% 49.8%,#647558 49.8% 66.4%,#365c8c 66.4% 83%,#9b759b 83% 100%);position:relative;overflow:hidden;border:2px solid #fff;outline:1px solid #d9cfc5;border-radius:50%;cursor:pointer}.swatch.custom:after{content:"＋";display:flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#fff;color:#69554d;font-size:12px;font-weight:700;line-height:1;box-shadow:0 1px 3px #0002;pointer-events:none}.swatch.custom input{opacity:0;position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;cursor:pointer}
-    .suit-list{display:flex;gap:8px;align-items:center}.suit{width:46px;height:42px;min-width:46px;flex:0 0 46px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;padding:0;margin:0;border-radius:9px;border:1px solid #e8e0d8;background:white;color:#75645d;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1;text-align:center;vertical-align:middle;-webkit-appearance:none;appearance:none;touch-action:manipulation}.suit.active{background:#fff5f4;border-color:#b77b78;color:#9c383e}
+    .front-text-colors{display:flex;gap:10px;align-items:center}.front-text-color{width:29px;height:29px;min-width:29px;min-height:29px;flex:0 0 29px;padding:0;margin:0;border:2px solid #fff;outline:1px solid transparent;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-sizing:border-box;box-shadow:0 1px 4px #0002;cursor:pointer;-webkit-appearance:none;appearance:none}.front-text-color.active{outline-color:#594743}.color-dot{display:block;width:25px;height:25px;border-radius:50%;box-sizing:border-box}.color-dot.dark{background:#282422;border:1px solid #282422}.color-dot.light{background:#fff;border:1px solid #cfc8c1}
+    .suit-list{display:flex;gap:8px}.suit{width:46px;height:42px;border-radius:9px;border:1px solid #e8e0d8;background:white;color:#75645d;font-size:24px;line-height:1}.suit.active{background:#fff5f4;border-color:#b77b78;color:#9c383e}
     .select-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pill-select{height:42px;min-height:42px;width:100%;border:1px solid #e7dfd7;background:#fff;border-radius:9px;padding:0 30px 0 12px;font-size:12px;line-height:1.4;color:#685c56;box-sizing:border-box;appearance:auto;-webkit-appearance:menulist}
     .range-head{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#857b74;margin-bottom:6px}.range-head output{font-variant-numeric:tabular-nums;color:#a38a81}.slider{width:100%;accent-color:#9e575a;height:15px;margin:1px 0 4px}
     .toggle-line{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;font-size:12px}.toggle-line small{display:block;color:#a89f99;font-size:10px;margin-top:3px}.switch{position:relative;display:inline-flex;flex-shrink:0}.switch input{position:absolute;opacity:0}.switch i{width:38px;height:23px;background:#ded5cd;border-radius:30px;display:block;transition:.2s}.switch i:after{content:'';width:17px;height:17px;display:block;background:#fff;border-radius:50%;position:absolute;top:3px;left:3px;box-shadow:0 1px 3px #0002;transition:.2s}.switch input:checked+i{background:#9b575b}.switch input:checked+i:after{transform:translateX(15px)}
@@ -70,7 +71,9 @@
     @media(max-width:700px){.site-top{height:65px;padding:0 20px}.brand{font-size:20px}.topnote{font-size:8px;letter-spacing:.07em}.shell{display:flex;flex-direction:column}.workspace{order:-1;padding:31px 15px 29px}.workspace h2{font-size:30px}.workspace-desc{font-size:11px;margin-bottom:7px}.stage{height:420px}.flip-card,.backdrop-card{width:min(58vw,268px)}.editor{border-right:0;border-top:1px solid #e8dfd7;padding:28px 22px 50px}.below-stage{gap:7px}.round-control{min-height:37px;padding:0 12px;font-size:11px}.hint{margin-top:15px}.footer-mini{display:none}}
     @media(max-width:390px){.stage{height:380px}.flip-card,.backdrop-card{width:min(59vw,245px)}.site-top{padding:0 15px}.editor{padding:23px 17px 45px}}
     @media(prefers-reduced-motion:reduce){.flip-card,.sparkle{animation-duration:.001ms!important;transition-duration:.001ms!important}}
-  </style>
+  
+.gif-quality-note{grid-column:1/-1;width:100%;box-sizing:border-box;margin:2px 0 0;padding:0;color:#a84e54;font-size:10px;line-height:1.5;text-align:center;letter-spacing:-.03em;font-weight:600;white-space:nowrap}
+</style>
 </head>
 <body>
 <header class="site-top"><div class="brand">DEAR, DECK</div><div class="topnote">FOREVER IN THIS MOMENT.</div></header>
@@ -88,11 +91,11 @@
   <section class="section"><div class="section-title">02. 카드 꾸미기 <small>FRONT & BACK</small></div>
    <div class="tabs"><button class="tab active" data-side="front">앞면 꾸미기</button><button class="tab" data-side="back">뒷면 꾸미기</button></div>
    <div id="frontFields">
-    <div class="field"><label for="photo">앞면 사진</label><label class="upload-box" for="photo"><strong id="photoLabel">사진 선택하기</strong><span id="photoHelp">JPG, PNG, WEBP · 사진은 내 기기에만 저장돼요</span><input id="photo" type="file" accept="image/*" multiple /></label><div id="cutoutPhotoList" class="cutout-photo-list" hidden></div><p class="photo-help">사진 위치는 오른쪽 미리보기 카드에서 직접 드래그해 조정할 수 있어요.</p><div class="field"><div class="range-head"><span>사진 확대</span><output id="zoomOut">100%</output></div><input class="slider" id="zoom" type="range" min="50" max="220" value="100" step="5" /></div></div>
+    <div class="field"><label for="photo">앞면 사진</label><label class="upload-box" for="photo"><strong id="photoLabel">사진 선택하기</strong><span id="photoHelp">JPG, PNG, WEBP · 사진은 내 기기에만 저장돼요</span><input id="photo" type="file" accept="image/*" multiple /></label><div id="cutoutPhotoList" class="cutout-photo-list" hidden></div><p class="photo-help">사진 위치는 오른쪽 미리보기 카드에서 직접 드래그해 조정할 수 있어요.</p></div>
     <div class="field"><label for="frontTitle">앞면 메인 문구</label><input id="frontTitle" type="text" maxlength="34" placeholder="Lucky to Have You" /></div>
-    <div class="field"><label for="frontSub">앞면 작은 문구</label><input id="frontSub" type="text" maxlength="62" placeholder="Forever in this moment" /></div><div class="field"><label>앞면 글씨색</label><div class="front-text-colors" role="group" aria-label="앞면 글씨색 선택"><button type="button" class="front-text-color active" data-front-text-color="dark" aria-label="검정" title="검정" aria-pressed="true"><span class="color-dot dark"></span></button><button type="button" class="front-text-color" data-front-text-color="light" aria-label="흰색" title="흰색" aria-pressed="false"><span class="color-dot light"></span></button></div></div>
-    <div class="field"><label for="photoFilter">사진 필터</label><select class="pill-select" id="photoFilter" aria-label="사진 필터"><option value="original">원본 컬러</option><option value="bw">빈티지 흑백</option><option value="warm">따뜻한 필름</option><option value="sepia">세피아</option></select></div>
-    
+    <div class="field"><label for="frontSub">앞면 작은 문구</label><input id="frontSub" type="text" maxlength="62" placeholder="Forever in this moment" /></div><div class="field"><label>앞면 글씨 컬러</label><div class="front-text-colors" role="group" aria-label="앞면 글씨 컬러 선택"><button type="button" class="front-text-color active" data-front-text-color="dark" aria-label="검정" title="검정" aria-pressed="true"><span class="color-dot dark"></span></button><button type="button" class="front-text-color" data-front-text-color="light" aria-label="흰색" title="흰색" aria-pressed="false"><span class="color-dot light"></span></button></div></div>
+    <div class="field"><label for="photoFilter">사진 필터</label><select class="pill-select" id="photoFilter" aria-label="사진 필터"><option value="original">원본 컬러</option><option value="bw">빈티지 흑백</option><option value="warm">따뜻한 필름</option></select></div>
+    <div class="field"><div class="range-head"><span>사진 확대</span><output id="zoomOut">100%</output></div><input class="slider" id="zoom" type="range" min="50" max="220" value="100" step="5" /></div>
    </div>
    <div id="backFields" hidden>
     <div class="field"><label for="backTitle">뒷면 큰 제목</label><input id="backTitle" type="text" maxlength="34" placeholder="Lucky in Love" /></div>
@@ -119,7 +122,7 @@ A little note to remember"></textarea></div>
    <div class="toggle-line"><span>반짝임 효과<small>뒤집는 순간 작은 별이 톡!</small></span><label class="switch"><input id="sparkle" type="checkbox" checked /><i></i></label></div>
   </section>
   <div class="save-title">완성된 카드 보관하기</div>
-  <div class="save-buttons"><button class="btn" id="saveFront">앞면 PNG</button><button class="btn" id="saveBack">뒷면 PNG</button><button class="btn btn-dark btn-wide" id="saveBoth">앞 · 뒷면 한 장으로 저장</button><button class="btn btn-wine btn-wide" id="saveGif">✦ 돌아가는 카드 GIF 저장</button></div>
+  <div class="save-buttons"><button class="btn" id="saveFront">앞면 PNG</button><button class="btn" id="saveBack">뒷면 PNG</button><button class="btn btn-dark btn-wide" id="saveBoth">앞 · 뒷면 한 장으로 저장</button><button class="btn btn-wine btn-wide" id="saveGif">✦ 돌아가는 카드 GIF 저장</button><p class="gif-quality-note">GIF 저장 시 화질과 색감이 달라질 수 있어요.</p></div>
   <p class="save-tip">* GIF는 효과음을 포함하지 않는 이미지 파일이에요.<br />* 앞면은 사진 카드, 뒷면은 문구 카드로 저장됩니다. 편집 내용은 이 브라우저에서만 사용돼요.</p>
  </aside>
  <section class="workspace">
@@ -153,6 +156,7 @@ const defaults={layout:'frame',color:'#b73741',suit:'heart',frontTitle:'Lucky to
 const $=id=>document.getElementById(id);
 let settings={...defaults},photo=null,cutoutPhotos=[],selectedCutout=0,flipped=false,spin=0,auto=null,gifBusy=false,toastTimer,drawTimer,audioCtx;
 try{const saved=JSON.parse(localStorage.getItem('dear-deck-v1')||'{}');for(const k of Object.keys(defaults)){if(saved[k]!==undefined)settings[k]=saved[k]}}catch(e){}
+if(settings.photoFilter==='sepia')settings.photoFilter='original';
 if(!['frame','heart','cutout'].includes(settings.layout))settings.layout='frame';
 settings.backDate='06 DEC 2026';settings.backVenue='Dear, Deck Studio';
 const front=$('frontCanvas'),back=$('backCanvas');
@@ -217,7 +221,7 @@ function drawFront(ctx){paper(ctx);const c=settings.color;corner(ctx,65,62);corn
  drawTinyFooter(ctx)
 }
 function drawPlaceholder(ctx,x,y,w,h){const g=ctx.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'#e9dfd3');g.addColorStop(.5,'#c9b6a7');g.addColorStop(1,'#a8a8a3');ctx.fillStyle=g;ctx.fillRect(x,y,w,h);ctx.fillStyle='#f8ead8ab';ctx.beginPath();ctx.arc(x+w*.74,y+h*.26,w*.15,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9b9a90';ctx.beginPath();ctx.moveTo(x,y+h*.7);ctx.lineTo(x+w*.34,y+h*.46);ctx.lineTo(x+w*.68,y+h*.76);ctx.lineTo(x+w,y+h*.46);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.fill();ctx.fillStyle='#6f807b';ctx.beginPath();ctx.moveTo(x,y+h*.81);ctx.lineTo(x+w*.28,y+h*.68);ctx.lineTo(x+w*.55,y+h*.84);ctx.lineTo(x+w,y+h*.69);ctx.lineTo(x+w,y+h);ctx.lineTo(x,y+h);ctx.fill();ctx.strokeStyle='#5d625c';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x+w*.42,y+h*.34,18,3.4,5.5);ctx.arc(x+w*.5,y+h*.3,13,3.4,5.6);ctx.stroke()}
-function photoFilterValue(){return {bw:'grayscale(100%) contrast(94%)',warm:'sepia(28%) saturate(118%)',sepia:'sepia(85%) contrast(90%)',original:'none'}[settings.photoFilter]||'none'}
+function photoFilterValue(){return {bw:'grayscale(100%) contrast(94%)',warm:'none',original:'none'}[settings.photoFilter]||'none'}
 // Explicit pixel processing avoids inconsistent Canvas filter support in iOS Safari.
 function drawFilteredImage(ctx,img,x,y,w,h){
  const tw=Math.max(1,Math.ceil(w)),th=Math.max(1,Math.ceil(h)),temp=document.createElement('canvas');
@@ -228,11 +232,16 @@ function drawFilteredImage(ctx,img,x,y,w,h){
   for(let i=0;i<d.length;i+=4){
    let r=d[i],g=d[i+1],b=d[i+2];
    if(mode==='bw'){const gray=.299*r+.587*g+.114*b;r=g=b=clamp((gray-128)*.94+128)}
-   else if(mode==='warm'||mode==='sepia'){
-    const amount=mode==='warm'?.28:.85,sr=clamp(.393*r+.769*g+.189*b),sg=clamp(.349*r+.686*g+.168*b),sb=clamp(.272*r+.534*g+.131*b);
-    r=r*(1-amount)+sr*amount;g=g*(1-amount)+sg*amount;b=b*(1-amount)+sb*amount;
-    if(mode==='warm'){const gray=.299*r+.587*g+.114*b;r=gray+(r-gray)*1.18;g=gray+(g-gray)*1.18;b=gray+(b-gray)*1.18}
-    else{r=(r-128)*.9+128;g=(g-128)*.9+128;b=(b-128)*.9+128}
+   else if(mode==='warm'){
+    // Gentle warm color temperature: preserve hue separation and avoid
+    // the sepia matrix that can muddy vivid greens, reds and neutral whites.
+    r=clamp(r*1.045+3);
+    g=clamp(g*1.012+1);
+    b=clamp(b*.955);
+    const gray=.299*r+.587*g+.114*b;
+    r=clamp(gray+(r-gray)*1.035);
+    g=clamp(gray+(g-gray)*1.035);
+    b=clamp(gray+(b-gray)*1.035);
    }
    d[i]=clamp(r);d[i+1]=clamp(g);d[i+2]=clamp(b);
   }
@@ -560,27 +569,42 @@ function buildPalette(sampleCanvases,reservedColors=[]){
 }
 function quantize(cv,colors,cache){
  const {data}=srgbContext(cv,{willReadFrequently:true}).getImageData(0,0,cv.width,cv.height);
- const out=new Uint8Array(cv.width*cv.height);
- // Direct palette mapping: no error diffusion, so flat areas remain clean
- // instead of receiving the dotted texture often visible in mobile GIF viewers.
- for(let j=0,i=0;i<data.length;i+=4,j++){
-  const r=data[i],g=data[i+1],b=data[i+2];
-  const key=((r>>3)<<10)|((g>>3)<<5)|(b>>3);
-  let pick=cache[key];
-  if(pick<0){
-   let best=Infinity;pick=0;
-   for(let k=0;k<colors.length;k++){
-    const c=colors[k],dr=r-c[0],dg=g-c[1],db=b-c[2],rm=(r+c[0])*.5;
-    const d=(2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db;
-    if(d<best){best=d;pick=k}
+ const w=cv.width,h=cv.height,out=new Uint8Array(w*h);
+ // Floyd-Steinberg error diffusion reduces harsh color banding and preserves
+ // smoother transitions in photos when constrained to GIF's 256 colors.
+ let currR=new Float32Array(w+2),currG=new Float32Array(w+2),currB=new Float32Array(w+2);
+ let nextR=new Float32Array(w+2),nextG=new Float32Array(w+2),nextB=new Float32Array(w+2);
+ const clamp=v=>Math.max(0,Math.min(255,v));
+ for(let y=0;y<h;y++){
+  for(let x=0;x<w;x++){
+   const p=(y*w+x)*4,slot=x+1;
+   const r=clamp(data[p]+currR[slot]),g=clamp(data[p+1]+currG[slot]),b=clamp(data[p+2]+currB[slot]);
+   const key=((Math.round(r)>>3)<<10)|((Math.round(g)>>3)<<5)|(Math.round(b)>>3);
+   let pick=cache[key];
+   if(pick<0){
+    let best=Infinity;pick=0;
+    for(let k=0;k<colors.length;k++){
+     const c=colors[k],dr=r-c[0],dg=g-c[1],db=b-c[2],rm=(r+c[0])*.5;
+     const d=(2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db;
+     if(d<best){best=d;pick=k}
+    }
+    cache[key]=pick;
    }
-   cache[key]=pick;
+   out[y*w+x]=pick;
+   const c=colors[pick],er=r-c[0],eg=g-c[1],eb=b-c[2];
+   if(x+1<w){currR[slot+1]+=er*7/16;currG[slot+1]+=eg*7/16;currB[slot+1]+=eb*7/16}
+   if(y+1<h){
+    if(x>0){nextR[slot-1]+=er*3/16;nextG[slot-1]+=eg*3/16;nextB[slot-1]+=eb*3/16}
+    nextR[slot]+=er*5/16;nextG[slot]+=eg*5/16;nextB[slot]+=eb*5/16;
+    if(x+1<w){nextR[slot+1]+=er/16;nextG[slot+1]+=eg/16;nextB[slot+1]+=eb/16}
+   }
   }
-  out[j]=pick;
+  currR=nextR;currG=nextG;currB=nextB;
+  nextR=new Float32Array(w+2);nextG=new Float32Array(w+2);nextB=new Float32Array(w+2);
  }
  return out;
 }
-function lzw(image){const codes=[],writeBits=[];let buf=0,bits=0;function emit(c,n){buf|=(c<<bits);bits+=n;while(bits>=8){writeBits.push(buf&255);buf>>>=8;bits-=8}}let dict=new Map(),size=9,next=258;emit(256,size);let prefix=image[0];for(let i=1;i<image.length;i++){const v=image[i],key=prefix*256+v,found=dict.get(key);if(found!==undefined){prefix=found;continue}emit(prefix,size);if(next<4096){dict.set(key,next++);if(next===(1<<size)&&size<12)size++}else{emit(256,size);dict=new Map();size=9;next=258}prefix=v}emit(prefix,size);emit(257,size);if(bits)writeBits.push(buf&255);return Uint8Array.from(writeBits)}
+function lzw(image){const codes=[],writeBits=[];let buf=0,bits=0;function emit(c,n){buf|=(c<<bits);bits+=n;while(bits>=8){writeBits.push(buf&255);buf>>>=8;bits-=8}}let dict=new Map(),size=9,next=258;emit(256,size);let prefix=image[0];for(let i=1;i<image.length;i++){const v=image[i],key=prefix*256+v,found=dict.get(key);if(found!==undefined){prefix=found;continue}emit(prefix,size);if(next<4096){dict.set(key,next++);if(next>(1<<size)&&size<12)size++}else{emit(256,size);dict=new Map();size=9;next=258}prefix=v}emit(prefix,size);emit(257,size);if(bits)writeBits.push(buf&255);return Uint8Array.from(writeBits)}
 function putImage(g,indices,w,h,centis,palette){g.u8(33);g.u8(249);g.u8(4);g.u8(0);g.u16(centis);g.u8(0);g.u8(0);g.u8(44);g.u16(0);g.u16(0);g.u16(w);g.u16(h);g.u8(135);g.bytes(palette);g.u8(8);let bytes=lzw(indices);for(let i=0;i<bytes.length;i+=255){let part=bytes.subarray(i,i+255);g.u8(part.length);g.bytes(part)}g.u8(0)}
 function drawRotatingFrame(cv,theta,opts={}){
  const ctx=srgbContext(cv),w=cv.width,h=cv.height;
@@ -602,7 +626,7 @@ function drawRotatingFrame(cv,theta,opts={}){
 function setProgress(v,message){$('overlay').classList.add('show');$('progressBar').style.width=v+'%';$('progressPct').textContent=Math.round(v)+'%';if(message)$('progressText').textContent=message}
 $('saveGif').addEventListener('click',async()=>{if(gifBusy)return;gifBusy=true;$('saveGif').disabled=true;try{await document.fonts?.ready;render();const fw=480,fh=685,count=40,cv=document.createElement('canvas');cv.width=fw;cv.height=fh;setProgress(2,'고해상도 GIF 색감을 준비하고 있어요.');await delay(50);
  const frontSample=document.createElement('canvas'),backSample=document.createElement('canvas');frontSample.width=backSample.width=fw;frontSample.height=backSample.height=fh;drawRotatingFrame(cv,0);srgbContext(frontSample).drawImage(cv,0,0);drawRotatingFrame(cv,Math.PI);srgbContext(backSample).drawImage(cv,0,0);setProgress(8,'정면 이미지의 실제 색감을 기준으로 팔레트를 만들고 있어요.');await delay(25);const reservedCardColors=[[255,254,250],[247,242,235],[40,36,34],[55,46,43],[109,92,86],[127,111,104],[123,107,101],...[0,1,2].map(i=>parseInt(settings.color.replace('#','').slice(i*2,i*2+2),16)) .reduce((a,v,i)=>{if(i%3===0)a.push([]);a[a.length-1].push(v);return a},[])];const frontPalette=buildPalette([frontSample],reservedCardColors),backPalette=buildPalette([backSample],reservedCardColors),frontCache=new Int16Array(32768).fill(-1),backCache=new Int16Array(32768).fill(-1);
- const gif=new GIFBytes();gif.str('GIF89a');gif.u16(fw);gif.u16(fh);gif.u8(112);gif.u8(0);gif.u8(0);gif.u8(33);gif.u8(255);gif.u8(11);gif.str('NETSCAPE2.0');gif.u8(3);gif.u8(1);gif.u16(0);gif.u8(0);
+ const gif=new GIFBytes();gif.str('GIF89a');gif.u16(fw);gif.u16(fh);gif.u8(119);gif.u8(0);gif.u8(0);gif.u8(33);gif.u8(255);gif.u8(11);gif.str('NETSCAPE2.0');gif.u8(3);gif.u8(1);gif.u16(0);gif.u8(0);
  for(let i=0;i<count;i++){const theta=i/count*Math.PI*2;drawRotatingFrame(cv,theta);const isFront=Math.cos(theta)>=0,pal=isFront?frontPalette:backPalette,cache=isFront?frontCache:backCache,ind=quantize(cv,pal.colors,cache);putImage(gif,ind,fw,fh,7,pal.palette);setProgress(10+88*(i+1)/count,'고화질 카드 GIF를 만드는 중... '+(i+1)+'/'+count);if(i%2===0)await delay(10)}gif.u8(59);downloadBlob(gif.blob(),'dear-deck-spinning-card.gif');setProgress(100,'완성! 저장이 시작됐어요.');notify('돌아가는 카드 GIF를 만들었어요 ✦');await delay(500)
  }catch(err){console.error(err);notify('GIF 저장에 실패했어요. PC의 Chrome에서도 시도해 주세요.')}finally{$('overlay').classList.remove('show');gifBusy=false;$('saveGif').disabled=false}});
 updateUI();setSide('front',false);spin=0;flipped=false;$('flipCard').style.setProperty('--rotateY','0deg');render();clearSavedUploads();document.fonts?.ready.then(render).catch(()=>{});
