@@ -592,11 +592,13 @@ function quantize(cv,colors,cache){
    }
    out[y*w+x]=pick;
    const c=colors[pick],er=r-c[0],eg=g-c[1],eb=b-c[2];
-   if(x+1<w){currR[slot+1]+=er*7/16;currG[slot+1]+=eg*7/16;currB[slot+1]+=eb*7/16}
+   // Reduce error-diffusion strength to soften the speckled GIF texture.
+   const dither=.35;
+   if(x+1<w){currR[slot+1]+=er*7/16*dither;currG[slot+1]+=eg*7/16*dither;currB[slot+1]+=eb*7/16*dither}
    if(y+1<h){
-    if(x>0){nextR[slot-1]+=er*3/16;nextG[slot-1]+=eg*3/16;nextB[slot-1]+=eb*3/16}
-    nextR[slot]+=er*5/16;nextG[slot]+=eg*5/16;nextB[slot]+=eb*5/16;
-    if(x+1<w){nextR[slot+1]+=er/16;nextG[slot+1]+=eg/16;nextB[slot+1]+=eb/16}
+    if(x>0){nextR[slot-1]+=er*3/16*dither;nextG[slot-1]+=eg*3/16*dither;nextB[slot-1]+=eb*3/16*dither}
+    nextR[slot]+=er*5/16*dither;nextG[slot]+=eg*5/16*dither;nextB[slot]+=eb*5/16*dither;
+    if(x+1<w){nextR[slot+1]+=er/16*dither;nextG[slot+1]+=eg/16*dither;nextB[slot+1]+=eb/16*dither}
    }
   }
   currR=nextR;currG=nextG;currB=nextB;
